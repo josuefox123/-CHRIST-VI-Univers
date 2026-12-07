@@ -73,6 +73,16 @@
     if (filled(v)) a.href = v;
   });
 
+  /* ---------- Menu mobile : se referme quand on choisit un lien ---------- */
+  var menu = document.getElementById("menu");
+  if (menu && window.bootstrap) {
+    menu.addEventListener("click", function (e) {
+      if (e.target.closest("a") && menu.classList.contains("show")) {
+        window.bootstrap.Offcanvas.getOrCreateInstance(menu).hide();
+      }
+    });
+  }
+
   /* ---------- Annee du pied de page ---------- */
   $all("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
 

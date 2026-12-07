@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://christviunivers.vercel.app/sitemap.xml

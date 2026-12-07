@@ -14,7 +14,12 @@
   <meta property="og:site_name" content="CHRIST-VI Univers">
   <meta property="og:title" content="CHRIST-VI Univers — Centre de formation musicale">
   <meta property="og:description" content="Piano, chant et chorale, guitare et basse, batterie. Du premier accord à la scène.">
-  <meta property="og:image" content="assets/img/og-image.jpg">
+  <meta property="og:image" content="https://christviunivers.vercel.app/assets/img/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:url" content="https://christviunivers.vercel.app/">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href="https://christviunivers.vercel.app/">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,500..700;1,6..96,500..700&amp;family=Hanken+Grotesk:wght@400;500;600;700&amp;display=swap">
@@ -52,18 +57,39 @@
             <span class="cv-brand-tag">Centre de formation musicale</span>
           </span>
         </a>
-        <button class="navbar-toggler cv-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav-principale" aria-controls="nav-principale" aria-expanded="false">
-          <i class="bi bi-list" aria-hidden="true"></i> Menu
+        <button class="cv-burger d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#menu" aria-controls="menu" aria-label="Ouvrir le menu">
+          <span></span><span></span><span></span>
         </button>
-        <div class="collapse navbar-collapse" id="nav-principale">
-          <ul class="navbar-nav ms-lg-auto align-items-lg-center">
-            <li class="nav-item"><a class="nav-link" href="index.html" aria-current="page">Accueil</a></li>
-            <li class="nav-item"><a class="nav-link" href="formations.html">Formations</a></li>
-            <li class="nav-item"><a class="nav-link" href="inscription.html">Inscription</a></li>
-            <li class="nav-item"><a class="nav-link" href="services.html">Services</a></li>
-            <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
-          </ul>
-          <a class="btn btn-cv-gold ms-lg-3 mt-2 mt-lg-0" href="inscription.html">S’inscrire</a>
+        <div class="offcanvas offcanvas-end cv-menu" id="menu" tabindex="-1" aria-label="Menu principal" data-bs-backdrop="false">
+          <div class="offcanvas-header cv-menu-head">
+            <a class="cv-menu-brand" href="index.html">
+              <img src="assets/img/logo-header.webp" width="166" height="128" alt="">
+              <span>CHRIST-VI Univers</span>
+            </a>
+            <button class="cv-menu-close" type="button" data-bs-dismiss="offcanvas" aria-label="Fermer le menu">
+              <i class="bi bi-x-lg" aria-hidden="true"></i>
+            </button>
+          </div>
+          <div class="offcanvas-body">
+            <p class="cv-menu-eyebrow d-lg-none">Navigation</p>
+            <ul class="navbar-nav ms-lg-auto cv-menu-list">
+              <li class="nav-item"><a class="nav-link" href="index.html" aria-current="page"><span class="cv-menu-num" aria-hidden="true">I</span><span class="cv-menu-text"><span class="cv-menu-label">Accueil</span><span class="cv-menu-sub">Le centre en bref</span></span><i class="bi bi-arrow-right cv-menu-arrow" aria-hidden="true"></i></a></li>
+              <li class="nav-item"><a class="nav-link" href="formations.html"><span class="cv-menu-num" aria-hidden="true">II</span><span class="cv-menu-text"><span class="cv-menu-label">Formations</span><span class="cv-menu-sub">Piano, chant, guitare, batterie</span></span><i class="bi bi-arrow-right cv-menu-arrow" aria-hidden="true"></i></a></li>
+              <li class="nav-item"><a class="nav-link" href="inscription.html"><span class="cv-menu-num" aria-hidden="true">III</span><span class="cv-menu-text"><span class="cv-menu-label">Inscription</span><span class="cv-menu-sub">Conditions et formulaire</span></span><i class="bi bi-arrow-right cv-menu-arrow" aria-hidden="true"></i></a></li>
+              <li class="nav-item"><a class="nav-link" href="services.html"><span class="cv-menu-num" aria-hidden="true">IV</span><span class="cv-menu-text"><span class="cv-menu-label">Services</span><span class="cv-menu-sub">Cours, chorales, événements</span></span><i class="bi bi-arrow-right cv-menu-arrow" aria-hidden="true"></i></a></li>
+              <li class="nav-item"><a class="nav-link" href="contact.html"><span class="cv-menu-num" aria-hidden="true">V</span><span class="cv-menu-text"><span class="cv-menu-label">Contact</span><span class="cv-menu-sub">WhatsApp, email, adresse</span></span><i class="bi bi-arrow-right cv-menu-arrow" aria-hidden="true"></i></a></li>
+            </ul>
+            <div class="cv-menu-actions">
+              <a class="btn btn-cv-gold cv-menu-cta" href="inscription.html">S’inscrire</a>
+              <a class="btn btn-cv-ghost d-lg-none" href="https://wa.me/2290160009228" data-wa="Bonjour CHRIST-VI Univers, je souhaite avoir des informations."><i class="bi bi-whatsapp" aria-hidden="true"></i> WhatsApp</a>
+            </div>
+            <div class="cv-menu-foot d-lg-none">
+              <p><i class="bi bi-geo-alt" aria-hidden="true"></i><span>Djadjo (Aïdégnon), dans la von de l’église catholique Immaculée Conception</span></p>
+              <p><i class="bi bi-envelope" aria-hidden="true"></i><a href="mailto:hountocyriaque442@gmail.com" data-cv-mail="">hountocyriaque442@gmail.com</a></p>
+              <p><i class="bi bi-tiktok" aria-hidden="true"></i><a href="https://www.tiktok.com/@christ.v.officiel" data-cv-href="tiktok" target="_blank" rel="noopener">@christ.v.officiel</a></p>
+            </div>
+          </div>
+          <div class="cv-menu-staff d-lg-none" aria-hidden="true"></div>
         </div>
       </div>
     </nav>

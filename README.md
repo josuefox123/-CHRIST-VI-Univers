@@ -38,7 +38,7 @@ formations: {
 
 Ensuite, chaque `git push` sur la branche `main` redéploie le site automatiquement.
 
-Une fois l'adresse du site connue (par ex. `https://christ-vi-univers.vercel.app`), remplacez dans chaque page `content="assets/img/og-image.jpg"` par l'adresse complète (`https://…/assets/img/og-image.jpg`) : c'est l'image qui s'affiche quand on partage le lien sur WhatsApp ou Facebook.
+Adresse du site : https://christviunivers.vercel.app/. Elle est écrite en toutes lettres dans les balises de partage (`og:image`, `og:url`, `canonical`) de chaque page, dans `sitemap.xml` et dans `robots.txt` : à mettre à jour si le site change de nom de domaine.
 
 ## Voir le site en local
 
