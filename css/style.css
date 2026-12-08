@@ -622,6 +622,55 @@ a:hover { text-decoration-thickness: 2px; }
 .cv-principles h3 { font-size: 1.25rem; margin-bottom: .25rem; }
 .cv-principles p { margin: 0; color: var(--cv-muted); }
 
+/* Fondateur (accueil) */
+.cv-founder {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: var(--cv-s4);
+  align-items: start;
+  margin-top: var(--cv-s5);
+  padding: var(--cv-s4);
+  background: var(--cv-white);
+  border-top: 3px solid var(--cv-gold);
+  border-radius: var(--cv-radius);
+  box-shadow: var(--cv-shadow-panel);
+}
+.cv-founder-mark {
+  display: grid;
+  place-items: center;
+  width: 4rem;
+  height: 4rem;
+  border-radius: 50%;
+  background: var(--cv-plum);
+  color: var(--cv-gold-light);
+  font-family: var(--cv-serif);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 1.4rem;
+  letter-spacing: .02em;
+}
+.cv-founder-role {
+  margin: 0 0 .15rem;
+  font-size: .8125rem;
+  font-weight: 600;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--cv-gold-deep);
+}
+.cv-founder-name {
+  margin: 0 0 var(--cv-s2);
+  font-family: var(--cv-serif);
+  font-weight: 600;
+  font-size: 1.6rem;
+  line-height: 1.15;
+}
+.cv-founder-text { margin: 0 0 var(--cv-s3); color: var(--cv-muted); }
+@media (max-width: 575.98px) {
+  .cv-founder { gap: var(--cv-s3); padding: var(--cv-s4) var(--cv-s3); }
+  .cv-founder-mark { width: 3.25rem; height: 3.25rem; font-size: 1.15rem; }
+  .cv-founder-name { font-size: 1.4rem; }
+}
+
 /* ---------- Programme (liste des formations) ---------- */
 .cv-program { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--cv-ink); }
 .cv-program > li { border-bottom: 1px solid var(--cv-line-strong); }
