@@ -10,6 +10,9 @@
    ========================================================================== */
 
 window.CV_CONFIG = {
+  /* --- Adresse du site (utilisée dans les liens partagés) -------------- */
+  siteUrl: "https://christviunivers.vercel.app",
+
   /* --- Coordonnées ------------------------------------------------------ */
   whatsapp: "2290160009228",              // format international : 229 + numéro, sans + ni espaces
   telephoneAffiche: "+229 01 60 00 92 28",

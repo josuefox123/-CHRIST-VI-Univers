@@ -66,4 +66,8 @@ Le `titre` est facultatif. L'`image` aussi : sans image, une vidéo YouTube pren
 
 **Choisir les vidéos de l'accueil** : liste `accueil` de la même rubrique (6 identifiants au maximum, dans l'ordre d'affichage).
 
+**Partager une vidéo** : sous chaque vidéo ouverte, « Partager sur WhatsApp » prépare un message qui renvoie vers le site (et non vers TikTok ou YouTube), par exemple `https://christviunivers.vercel.app/v/7715578895260585236`. « Autres » ouvre le partage du téléphone (Messenger, SMS, Instagram…) ; sur ordinateur, il propose Facebook, Telegram, e-mail et « Copier le lien ». La personne qui reçoit le lien arrive sur la galerie du site, la vidéo déjà ouverte.
+
+Chaque vidéo actuelle a son aperçu de partage (logo, « Regardez la vidéo sur notre site », adresse du site et image de la vidéo) : une page dans le dossier `v/` et une image dans `assets/img/partage/`. Une vidéo ajoutée plus tard se partage aussi, avec l'aperçu général du site (le logo) ; pour lui donner son propre aperçu, il faut créer ces deux fichiers. L'adresse du site utilisée dans les liens est `siteUrl`, en tête de `js/config.js`.
+
 **La leçon mise en avant** (« Structure des accords majeures », en haut de la partie YouTube de la galerie) est écrite dans `galerie.html`, bloc `<div class="cv-video" …>`. Pour la changer, remplacez l'identifiant (`hfQlDaiAPr8`) aux 3 endroits où il apparaît, et le titre aux 4 endroits où il apparaît. À la fin de la leçon, la lecture enchaîne les autres vidéos de la chaîne.

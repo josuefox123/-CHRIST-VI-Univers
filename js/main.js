@@ -178,6 +178,7 @@
         t.textContent = v.titre;
         btn.appendChild(t);
       }
+      btn.setAttribute("data-video-id", v.id);
       btn.addEventListener("click", function () { ouvrirLecteur(items, i, btn); });
       li.appendChild(btn);
       frag.appendChild(li);
@@ -185,7 +186,109 @@
     list.appendChild(frag);
   }
 
+  /* ---------- Partage : le lien envoye mene toujours au site ---------- */
+  var SITE = (CFG.siteUrl || window.location.origin).replace(/\/+$/, "");
+  var PARTAGE_NATIF = !!navigator.share && !!window.matchMedia && window.matchMedia("(pointer: coarse)").matches;
+  var nPartage = 0;
+
+  function lienPartage(v) { return SITE + "/v/" + encodeURIComponent(v.id); }
+  function accroche(v) {
+    var quoi = v.format === "horizontal" && v.titre
+      ? "La leçon « " + v.titre + " » de CHRIST-VI Univers"
+      : "Une vidéo de CHRIST-VI Univers";
+    return "🎵 " + quoi + ", centre de formation musicale à Djadjo (Aïdégnon) : piano, chant, basse.";
+  }
+  function messagePartage(v) { return accroche(v) + "\nRegardez-la sur notre site : " + lienPartage(v); }
+
+  function creerPartage() {
+    nPartage += 1;
+    var listeId = "cv-share-list-" + nPartage;
+    var box = document.createElement("div");
+    box.className = "cv-share";
+    box.innerHTML =
+      '<div class="cv-share-main">' +
+        '<a class="btn btn-cv-gold cv-share-wa" target="_blank" rel="noopener"><i class="bi bi-whatsapp" aria-hidden="true"></i> Partager sur WhatsApp</a>' +
+        '<button type="button" class="btn btn-cv-ghost cv-share-more"><i class="bi bi-share" aria-hidden="true"></i> Autres</button>' +
+      "</div>" +
+      '<ul class="cv-share-list" id="' + listeId + '" hidden>' +
+        '<li><a class="cv-share-opt" data-net="facebook" target="_blank" rel="noopener"><i class="bi bi-facebook" aria-hidden="true"></i><span>Facebook</span></a></li>' +
+        '<li><a class="cv-share-opt" data-net="telegram" target="_blank" rel="noopener"><i class="bi bi-telegram" aria-hidden="true"></i><span>Telegram</span></a></li>' +
+        '<li><a class="cv-share-opt" data-net="email"><i class="bi bi-envelope" aria-hidden="true"></i><span>E-mail</span></a></li>' +
+        '<li><button type="button" class="cv-share-opt" data-net="copier"><i class="bi bi-link-45deg" aria-hidden="true"></i><span>Copier le lien</span></button></li>' +
+        (navigator.share ? '<li><button type="button" class="cv-share-opt" data-net="natif"><i class="bi bi-three-dots" aria-hidden="true"></i><span>Plus</span></button></li>' : "") +
+      "</ul>" +
+      '<p class="cv-share-status" role="status" aria-live="polite"></p>';
+
+    var plus = box.querySelector(".cv-share-more");
+    var liste = box.querySelector(".cv-share-list");
+    if (!PARTAGE_NATIF) {
+      plus.setAttribute("aria-expanded", "false");
+      plus.setAttribute("aria-controls", listeId);
+    }
+    plus.addEventListener("click", function () {
+      if (PARTAGE_NATIF) { partageNatif(box); return; }
+      var ouvrir = liste.hidden;
+      liste.hidden = !ouvrir;
+      plus.setAttribute("aria-expanded", String(ouvrir));
+    });
+    box.querySelector('[data-net="copier"]').addEventListener("click", function () { copierLien(box, this); });
+    var natif = box.querySelector('[data-net="natif"]');
+    if (natif) natif.addEventListener("click", function () { partageNatif(box); });
+    return box;
+  }
+
+  function majPartage(box, v) {
+    box._video = v;
+    var url = lienPartage(v);
+    box.querySelector(".cv-share-wa").href = "https://wa.me/?text=" + encodeURIComponent(messagePartage(v));
+    box.querySelector('[data-net="facebook"]').href = "https://www.facebook.com/sharer/sharer.php?u=" + encodeURIComponent(url);
+    box.querySelector('[data-net="telegram"]').href = "https://t.me/share/url?url=" + encodeURIComponent(url) +
+      "&text=" + encodeURIComponent(accroche(v) + " Regardez-la sur notre site.");
+    box.querySelector('[data-net="email"]').href = "mailto:?subject=" + encodeURIComponent("Une vidéo de CHRIST-VI Univers") +
+      "&body=" + encodeURIComponent(messagePartage(v));
+    box.querySelector(".cv-share-status").textContent = "";
+  }
+
+  function partageNatif(box) {
+    var v = box._video;
+    navigator.share({
+      title: "CHRIST-VI Univers",
+      text: accroche(v) + "\nRegardez-la sur notre site :",
+      url: lienPartage(v)
+    }).catch(function () { /* partage annule */ });
+  }
+
+  function annoncer(box, msg) {
+    var st = box.querySelector(".cv-share-status");
+    st.textContent = msg;
+    clearTimeout(box._minuteur);
+    box._minuteur = setTimeout(function () { st.textContent = ""; }, 6000);
+  }
+  function copieManuelle(box, texte, bouton) {
+    var t = document.createElement("textarea");
+    t.value = texte;
+    t.setAttribute("readonly", "");
+    t.className = "cv-share-tmp";
+    box.appendChild(t);
+    t.select();
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+    box.removeChild(t);
+    if (bouton) bouton.focus();
+    return ok;
+  }
+  function copierLien(box, bouton) {
+    var url = lienPartage(box._video);
+    var fin = function (ok) { annoncer(box, ok ? "Lien copié : " + url : "Copiez ce lien : " + url); };
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(url).then(function () { fin(true); }, function () { fin(copieManuelle(box, url, bouton)); });
+    } else {
+      fin(copieManuelle(box, url, bouton));
+    }
+  }
+
   var lecteur = null;
+  var PAGE_GALERIE = !!document.querySelector('[data-clips="tiktok"], [data-clips="youtube"]');
   var etat = { items: [], i: 0, declencheur: null };
 
   function construireLecteur() {
@@ -197,7 +300,7 @@
     el.setAttribute("aria-hidden", "true");
     el.innerHTML =
       '<div class="modal-dialog modal-dialog-centered modal-fullscreen-md-down">' +
-        '<div class="modal-content">' +
+        '<div class="modal-content cv-dark">' +
           '<div class="cv-viewer-head">' +
             '<div class="cv-viewer-heading">' +
               '<p class="cv-viewer-src"><i class="bi" aria-hidden="true"></i><span></span></p>' +
@@ -207,9 +310,12 @@
           "</div>" +
           '<div class="cv-viewer-stage"><div class="cv-viewer-frame"></div></div>' +
           '<div class="cv-viewer-foot">' +
-            '<button type="button" class="cv-viewer-nav" data-step="-1" aria-label="Vidéo précédente"><i class="bi bi-arrow-left" aria-hidden="true"></i></button>' +
-            '<div class="cv-viewer-info"><span class="cv-viewer-count"></span><a class="cv-viewer-out" target="_blank" rel="noopener"></a></div>' +
-            '<button type="button" class="cv-viewer-nav" data-step="1" aria-label="Vidéo suivante"><i class="bi bi-arrow-right" aria-hidden="true"></i></button>' +
+            '<div class="cv-viewer-share"></div>' +
+            '<div class="cv-viewer-navrow">' +
+              '<button type="button" class="cv-viewer-nav" data-step="-1" aria-label="Vidéo précédente"><i class="bi bi-arrow-left" aria-hidden="true"></i></button>' +
+              '<div class="cv-viewer-info"><span class="cv-viewer-count"></span><a class="cv-viewer-out" target="_blank" rel="noopener"></a></div>' +
+              '<button type="button" class="cv-viewer-nav" data-step="1" aria-label="Vidéo suivante"><i class="bi bi-arrow-right" aria-hidden="true"></i></button>' +
+            "</div>" +
           "</div>" +
         "</div>" +
       "</div>";
@@ -224,9 +330,12 @@
     });
     el.addEventListener("hidden.bs.modal", function () {
       el.querySelector(".cv-viewer-frame").innerHTML = "";
+      if (PAGE_GALERIE && window.history.replaceState) window.history.replaceState(null, "", window.location.pathname);
       if (etat.declencheur) etat.declencheur.focus();
     });
-    return { el: el, modal: new window.bootstrap.Modal(el) };
+    var partage = creerPartage();
+    el.querySelector(".cv-viewer-share").appendChild(partage);
+    return { el: el, modal: new window.bootstrap.Modal(el), partage: partage };
   }
 
   function afficher(i) {
@@ -258,6 +367,11 @@
       : "";
     box.innerHTML = "";
     box.appendChild(frame);
+    majPartage(lecteur.partage, v);
+    // Sur la page Galerie, l'adresse suit la video : on peut la copier telle quelle
+    if (PAGE_GALERIE && window.history.replaceState) {
+      window.history.replaceState(null, "", window.location.pathname + "?video=" + encodeURIComponent(v.id));
+    }
   }
 
   function ouvrirLecteur(items, i, declencheur) {
@@ -281,6 +395,35 @@
     var n = clipsDe(el.getAttribute("data-clips-count")).length + Number(el.getAttribute("data-clips-extra") || 0);
     if (n) el.textContent = n + (n > 1 ? " vidéos" : " vidéo");
   });
+
+  // Partage d'une video ecrite dans la page (lecon mise en avant)
+  $all("[data-share-video]").forEach(function (slot) {
+    var box = creerPartage();
+    majPartage(box, {
+      id: slot.getAttribute("data-share-video"),
+      src: slot.getAttribute("data-share-src") || "youtube",
+      format: slot.getAttribute("data-share-format") || "",
+      titre: slot.getAttribute("data-share-title") || ""
+    });
+    slot.appendChild(box);
+  });
+
+  // Lien partage (/v/ID -> /galerie?video=ID) : ouvrir directement la video
+  if (PAGE_GALERIE) {
+    var voulue = new URLSearchParams(window.location.search).get("video");
+    if (voulue && window.CSS && CSS.escape) {
+      var carte = document.querySelector('.cv-clip-btn[data-video-id="' + CSS.escape(voulue) + '"]');
+      var une = document.querySelector('.cv-video[data-yt-video="' + CSS.escape(voulue) + '"]');
+      if (carte) {
+        carte.scrollIntoView({ block: "center" });
+        carte.click();
+      } else if (une) {
+        une.scrollIntoView({ block: "center" });
+        var jouer = une.querySelector(".cv-video-play");
+        if (jouer) jouer.focus({ preventScroll: true });
+      }
+    }
+  }
 
   /* ---------- Annee du pied de page ---------- */
   $all("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
