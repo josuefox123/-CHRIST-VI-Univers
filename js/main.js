@@ -102,6 +102,186 @@
     });
   });
 
+  /* ---------- Galerie : vignettes TikTok / YouTube et lecteur ---------- */
+  var GAL = CFG.galerie || {};
+  var TIKTOK_PROFIL = (CFG.tiktok || "https://www.tiktok.com/@christ.v.officiel").replace(/\/+$/, "");
+  var SOURCES = {
+    tiktok: {
+      nom: "TikTok",
+      compte: CFG.tiktokNom || "@christ.v.officiel",
+      icone: "bi-tiktok",
+      lecteur: function (v) {
+        return "https://www.tiktok.com/player/v1/" + encodeURIComponent(v.id) + "?autoplay=1&rel=0&description=1&music_info=1";
+      },
+      lien: function (v) { return TIKTOK_PROFIL + "/video/" + encodeURIComponent(v.id); },
+      image: function () { return ""; }
+    },
+    youtube: {
+      nom: "YouTube",
+      compte: "Cyriaque Hounto",
+      icone: "bi-youtube",
+      lecteur: function (v) {
+        return "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(v.id) + "?autoplay=1&rel=0&playsinline=1";
+      },
+      lien: function (v) {
+        return "https://www.youtube.com/" + (v.format === "horizontal" ? "watch?v=" : "shorts/") + encodeURIComponent(v.id);
+      },
+      image: function (v) {
+        return "https://i.ytimg.com/vi/" + encodeURIComponent(v.id) + (v.format === "horizontal" ? "/hqdefault.jpg" : "/oardefault.jpg");
+      }
+    }
+  };
+
+  function clipsDe(src) {
+    return (GAL[src] || []).filter(function (v) { return v && v.id; }).map(function (v) {
+      var c = {}; Object.keys(v).forEach(function (k) { c[k] = v[k]; }); c.src = src; return c;
+    });
+  }
+  function clipsAccueil() {
+    var tous = clipsDe("tiktok").concat(clipsDe("youtube"));
+    return (GAL.accueil || []).map(function (id) {
+      return tous.filter(function (v) { return v.id === id; })[0];
+    }).filter(Boolean).slice(0, 6);
+  }
+
+  function renderClips(list, items) {
+    var frag = document.createDocumentFragment();
+    items.forEach(function (v, i) {
+      var s = SOURCES[v.src];
+      var li = document.createElement("li");
+      li.className = "cv-clip";
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "cv-clip-btn";
+      btn.setAttribute("aria-label", "Lire la vidéo " + s.nom + (v.titre ? " « " + v.titre + " »" : "") + " (" + (i + 1) + " sur " + items.length + ")");
+      var src = v.image || s.image(v);
+      if (src) {
+        var img = document.createElement("img");
+        img.loading = "lazy";
+        img.decoding = "async";
+        img.width = 360;
+        img.height = 640;
+        img.alt = "";
+        img.addEventListener("error", function () { btn.classList.add("is-plain"); img.remove(); });
+        img.src = src;
+        btn.appendChild(img);
+      } else {
+        btn.classList.add("is-plain");
+      }
+      btn.insertAdjacentHTML("beforeend",
+        '<span class="cv-clip-badge" aria-hidden="true"><i class="bi ' + s.icone + '"></i>' + s.nom + "</span>" +
+        '<span class="cv-clip-play" aria-hidden="true"><i class="bi bi-play-fill"></i></span>');
+      if (v.titre) {
+        var t = document.createElement("span");
+        t.className = "cv-clip-title";
+        t.setAttribute("aria-hidden", "true");
+        t.textContent = v.titre;
+        btn.appendChild(t);
+      }
+      btn.addEventListener("click", function () { ouvrirLecteur(items, i, btn); });
+      li.appendChild(btn);
+      frag.appendChild(li);
+    });
+    list.appendChild(frag);
+  }
+
+  var lecteur = null;
+  var etat = { items: [], i: 0, declencheur: null };
+
+  function construireLecteur() {
+    var el = document.createElement("div");
+    el.className = "modal fade cv-viewer";
+    el.id = "cv-viewer";
+    el.tabIndex = -1;
+    el.setAttribute("aria-labelledby", "cv-viewer-titre");
+    el.setAttribute("aria-hidden", "true");
+    el.innerHTML =
+      '<div class="modal-dialog modal-dialog-centered modal-fullscreen-md-down">' +
+        '<div class="modal-content">' +
+          '<div class="cv-viewer-head">' +
+            '<div class="cv-viewer-heading">' +
+              '<p class="cv-viewer-src"><i class="bi" aria-hidden="true"></i><span></span></p>' +
+              '<h2 class="cv-viewer-title" id="cv-viewer-titre"></h2>' +
+            "</div>" +
+            '<button type="button" class="cv-viewer-close" data-bs-dismiss="modal" aria-label="Fermer la vidéo"><i class="bi bi-x-lg" aria-hidden="true"></i></button>' +
+          "</div>" +
+          '<div class="cv-viewer-stage"><div class="cv-viewer-frame"></div></div>' +
+          '<div class="cv-viewer-foot">' +
+            '<button type="button" class="cv-viewer-nav" data-step="-1" aria-label="Vidéo précédente"><i class="bi bi-arrow-left" aria-hidden="true"></i></button>' +
+            '<div class="cv-viewer-info"><span class="cv-viewer-count"></span><a class="cv-viewer-out" target="_blank" rel="noopener"></a></div>' +
+            '<button type="button" class="cv-viewer-nav" data-step="1" aria-label="Vidéo suivante"><i class="bi bi-arrow-right" aria-hidden="true"></i></button>' +
+          "</div>" +
+        "</div>" +
+      "</div>";
+    document.body.appendChild(el);
+
+    $all(".cv-viewer-nav", el).forEach(function (b) {
+      b.addEventListener("click", function () { afficher(etat.i + Number(b.getAttribute("data-step"))); });
+    });
+    el.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowLeft") afficher(etat.i - 1);
+      if (e.key === "ArrowRight") afficher(etat.i + 1);
+    });
+    el.addEventListener("hidden.bs.modal", function () {
+      el.querySelector(".cv-viewer-frame").innerHTML = "";
+      if (etat.declencheur) etat.declencheur.focus();
+    });
+    return { el: el, modal: new window.bootstrap.Modal(el) };
+  }
+
+  function afficher(i) {
+    var n = etat.items.length;
+    etat.i = (i + n) % n;
+    var v = etat.items[etat.i];
+    var s = SOURCES[v.src];
+    var el = lecteur.el;
+    var titre = v.titre || s.compte;
+    el.classList.toggle("is-wide", v.format === "horizontal");
+    el.querySelector(".cv-viewer-src .bi").className = "bi " + s.icone;
+    el.querySelector(".cv-viewer-src span").textContent = s.nom;
+    el.querySelector(".cv-viewer-title").textContent = titre;
+    el.querySelector(".cv-viewer-count").textContent = (etat.i + 1) + " / " + n;
+    var out = el.querySelector(".cv-viewer-out");
+    out.href = s.lien(v);
+    out.innerHTML = "Voir sur " + s.nom + ' <i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>';
+    $all(".cv-viewer-nav", el).forEach(function (b) { b.hidden = n < 2; });
+    var frame = document.createElement("iframe");
+    frame.src = s.lecteur(v);
+    frame.title = "Vidéo " + s.nom + " : " + titre;
+    frame.allow = "autoplay; encrypted-media; fullscreen; picture-in-picture; clipboard-write; web-share";
+    frame.referrerPolicy = "strict-origin-when-cross-origin";
+    frame.allowFullscreen = true;
+    var box = el.querySelector(".cv-viewer-frame");
+    var apercu = v.image || s.image(v);
+    box.style.backgroundImage = apercu
+      ? "linear-gradient(rgba(14, 10, 16, .55), rgba(14, 10, 16, .55)), url(\"" + apercu.replace(/"/g, "%22") + "\")"
+      : "";
+    box.innerHTML = "";
+    box.appendChild(frame);
+  }
+
+  function ouvrirLecteur(items, i, declencheur) {
+    if (!window.bootstrap || !window.bootstrap.Modal) {
+      window.open(SOURCES[items[i].src].lien(items[i]), "_blank", "noopener");
+      return;
+    }
+    if (!lecteur) lecteur = construireLecteur();
+    etat.items = items;
+    etat.declencheur = declencheur;
+    afficher(i);
+    lecteur.modal.show();
+  }
+
+  $all("[data-clips]").forEach(function (list) {
+    var quoi = list.getAttribute("data-clips");
+    var items = quoi === "accueil" ? clipsAccueil() : clipsDe(quoi);
+    if (items.length) renderClips(list, items);
+  });
+  $all("[data-clips-count]").forEach(function (el) {
+    var n = clipsDe(el.getAttribute("data-clips-count")).length + Number(el.getAttribute("data-clips-extra") || 0);
+    if (n) el.textContent = n + (n > 1 ? " vidéos" : " vidéo");
+  });
+
   /* ---------- Annee du pied de page ---------- */
   $all("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });
 

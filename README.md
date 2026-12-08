@@ -7,10 +7,11 @@ HTML, Bootstrap 5.3 et JavaScript, sans outil de compilation. Hébergé sur Verc
 
 | Fichier | Contenu |
 |---|---|
-| `index.html` | Accueil : présentation, formations, partenaire GSA, inscription en 3 étapes, services, vidéos YouTube, contact |
+| `index.html` | Accueil : présentation, vidéos à la une, le centre et son fondateur, formations, partenaire GSA, inscription en 3 étapes, services, contact |
 | `formations.html` | Piano, chant, basse : niveaux, suite au Conservatoire GSA, document « Le Chant Conscient » |
 | `inscription.html` | Conditions d'inscription et formulaire (envoi par WhatsApp) |
 | `services.html` | Formations, parcours certifiant avec le Conservatoire GSA, production musicale |
+| `galerie.html` | Vidéos TikTok et YouTube, lisibles directement sur le site |
 | `contact.html` | Coordonnées et formulaire de message (WhatsApp) |
 | `404.html` | Page d'erreur |
 
@@ -52,8 +53,17 @@ npx serve .
 
 Couleurs, typographies, espacements et composants sont décrits dans [`DESIGN.md`](DESIGN.md) et définis en variables CSS en tête de `css/style.css`.
 
-## Vidéos YouTube
+## Galerie vidéo (TikTok et YouTube)
 
-L'accueil affiche une « vidéo à la une » de la chaîne YouTube de Cyriaque Hounto (`@cyriaquehounto`). Au clic, elle se lit directement sur la page, puis la lecture enchaîne toutes les vidéos de la chaîne (les nouvelles vidéos s'y ajoutent toutes seules). Le lecteur YouTube n'est chargé qu'au clic : la page reste légère sur mobile.
+La page `galerie.html` montre les vidéos du compte TikTok du centre (`@christ.v.officiel`) et de la chaîne YouTube de Cyriaque Hounto (`@cyriaquehounto`). L'accueil en montre 6, juste après la première section. Un appui sur une vignette ouvre la vidéo en grand sur le site (plein écran sur téléphone), avec des flèches pour passer à la suivante. Les lecteurs TikTok et YouTube ne sont chargés qu'au moment où l'on appuie : les pages restent légères sur mobile.
 
-Pour changer la vidéo à la une, dans `index.html`, bloc `<div class="cv-video" …>` : remplacez l'identifiant (`hfQlDaiAPr8`, la partie après `watch?v=` dans l'adresse YouTube) aux 3 endroits où il apparaît, et le titre aux 3 endroits où il apparaît.
+**Ajouter une vidéo** : dans `js/config.js`, rubrique `galerie`, copiez une ligne de la liste `tiktok` ou `youtube` et remplacez l'identifiant :
+
+- TikTok : le grand nombre à la fin du lien, par exemple `https://www.tiktok.com/@christ.v.officiel/video/7715578895260585236` ;
+- YouTube : ce qui suit `shorts/` ou `watch?v=` dans le lien.
+
+Le `titre` est facultatif. L'`image` aussi : sans image, une vidéo YouTube prend l'image fournie par YouTube, et une vidéo TikTok s'affiche sur une carte aux couleurs du centre. Pour une image TikTok, enregistrez la couverture au format 9:16 dans `assets/img/galerie/`.
+
+**Choisir les vidéos de l'accueil** : liste `accueil` de la même rubrique (6 identifiants au maximum, dans l'ordre d'affichage).
+
+**La leçon mise en avant** (« Structure des accords majeures », en haut de la partie YouTube de la galerie) est écrite dans `galerie.html`, bloc `<div class="cv-video" …>`. Pour la changer, remplacez l'identifiant (`hfQlDaiAPr8`) aux 3 endroits où il apparaît, et le titre aux 4 endroits où il apparaît. À la fin de la leçon, la lecture enchaîne les autres vidéos de la chaîne.
