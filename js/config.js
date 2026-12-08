@@ -19,6 +19,7 @@ window.CV_CONFIG = {
   pays: "Bénin",
   tiktok: "https://www.tiktok.com/@christ.v.officiel",
   tiktokNom: "@christ.v.officiel",
+  youtube: "https://www.youtube.com/@cyriaquehounto",
   googleMaps: "https://www.google.com/maps/search/?api=1&query=%C3%89glise%20catholique%20Immacul%C3%A9e%20Conception%20A%C3%AFd%C3%A9gnon",
 
   /* --- À COMPLÉTER : horaires et conditions ----------------------------- */
@@ -30,9 +31,8 @@ window.CV_CONFIG = {
 
   /* --- À COMPLÉTER : détail de chaque formation ------------------------- */
   formations: {
-    piano:    { duree: "", rythme: "", tarif: "" },  // ex. duree: "9 mois", rythme: "2 séances / semaine", tarif: "15 000 FCFA / mois"
-    chant:    { duree: "", rythme: "", tarif: "" },
-    guitare:  { duree: "", rythme: "", tarif: "" },
-    batterie: { duree: "", rythme: "", tarif: "" }
+    piano: { duree: "", rythme: "", tarif: "" },  // ex. duree: "9 mois", rythme: "2 séances / semaine", tarif: "15 000 FCFA / mois"
+    chant: { duree: "", rythme: "", tarif: "" },
+    basse: { duree: "", rythme: "", tarif: "" }
   }
 };

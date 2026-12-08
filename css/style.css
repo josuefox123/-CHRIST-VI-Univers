@@ -905,6 +905,168 @@ a.cv-program-item:hover .cv-program-go .bi { transform: translateX(4px); }
 .cv-cta h2 { max-width: 20ch; }
 .cv-cta-staff { position: absolute; inset: auto 0 2.5rem 0; }
 
+/* ---------- Niveaux sur deux colonnes ---------- */
+@media (min-width: 768px) {
+  .cv-levels.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* ---------- Suite du parcours (conservatoire, certification) ---------- */
+.cv-next {
+  display: flex;
+  gap: var(--cv-s3);
+  align-items: flex-start;
+  margin-top: var(--cv-s4);
+  padding: var(--cv-s4);
+  background: var(--cv-ink);
+  color: var(--cv-on-ink-muted);
+  border-radius: var(--cv-radius);
+}
+.cv-next-icon {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(217, 164, 65, .5);
+  color: var(--cv-gold);
+  font-size: 1.2rem;
+}
+.cv-next-label {
+  font-family: var(--cv-serif);
+  font-weight: 600;
+  font-size: 1.25rem;
+  line-height: 1.25;
+  color: var(--cv-gold);
+  margin-bottom: .3rem;
+}
+
+/* ---------- Document du departement chant ---------- */
+.cv-doc {
+  display: grid;
+  gap: var(--cv-s5);
+  margin-top: var(--cv-s6);
+  padding: var(--cv-s4);
+  background: var(--cv-paper-2);
+  border: 1px solid var(--cv-line);
+  border-radius: var(--cv-radius);
+}
+.cv-doc-cover { margin: 0; }
+.cv-doc-cover img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+  box-shadow: 0 22px 40px -24px rgba(31, 20, 36, .55);
+}
+.cv-doc-title { font-size: clamp(1.9rem, 3vw, 2.4rem); margin-bottom: .35rem; }
+.cv-doc-tagline { font-family: var(--cv-serif); font-style: italic; font-size: 1.2rem; color: var(--cv-plum); margin-bottom: .5rem; }
+.cv-doc-author { font-size: .875rem; color: var(--cv-muted); margin-bottom: var(--cv-s4); }
+.cv-doc-list { margin: 0; }
+.cv-doc-list div { padding-block: .75rem; border-top: 1px solid var(--cv-line); }
+.cv-doc-list dt { font-size: .75rem; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; color: var(--cv-gold-deep); margin-bottom: .2rem; }
+.cv-doc-list dd { margin: 0; font-size: 1rem; }
+@media (min-width: 768px) {
+  .cv-doc { grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); align-items: start; padding: var(--cv-s5); }
+}
+
+/* ---------- Partenaire (accueil) ---------- */
+.cv-partner {
+  display: grid;
+  gap: var(--cv-s4) var(--cv-s6);
+  margin-top: var(--cv-s6);
+  padding: var(--cv-s5) var(--cv-s4);
+  border-radius: var(--cv-radius);
+  border-top: 3px solid var(--cv-gold);
+}
+.cv-partner-title { font-size: clamp(1.6rem, 2.6vw, 2.1rem); margin-bottom: .2rem; }
+.cv-partner-sub { font-family: var(--cv-serif); font-style: italic; color: var(--cv-on-ink-muted); margin: 0; }
+.cv-partner-list { list-style: none; padding: 0; margin: 0; }
+.cv-partner-list li { padding-block: var(--cv-s3); border-top: 1px solid var(--cv-on-ink-line); }
+.cv-partner-list li:last-child { padding-bottom: 0; }
+.cv-partner-list strong { display: block; font-family: var(--cv-serif); font-weight: 600; font-size: 1.2rem; color: var(--cv-gold); margin-bottom: .2rem; }
+.cv-partner-list span { color: var(--cv-on-ink-muted); }
+@media (min-width: 992px) {
+  .cv-partner { grid-template-columns: minmax(0, .8fr) minmax(0, 1.6fr); align-items: center; padding: var(--cv-s6); }
+  .cv-partner-list li:first-child { border-top: 0; padding-top: 0; }
+}
+
+/* ---------- Video YouTube ---------- */
+.cv-video-section { position: relative; overflow: hidden; }
+.cv-video-section .cv-cta-staff { bottom: 1.25rem; }
+.cv-video {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: #0E0A10;
+  border-radius: var(--cv-radius);
+  overflow: hidden;
+  box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .7), 0 0 0 1px rgba(217, 164, 65, .25);
+}
+.cv-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+.cv-video-caption { margin: .75rem 0 0; font-size: .875rem; color: var(--cv-on-ink-muted); }
+.cv-video-play {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: #0E0A10;
+  cursor: pointer;
+  overflow: hidden;
+}
+.cv-video-play img { width: 100%; height: 100%; object-fit: cover; opacity: .82; transition: opacity .3s ease, transform .6s ease; }
+.cv-video-play::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(14, 10, 16, .88), rgba(14, 10, 16, 0) 55%);
+}
+.cv-video-play:hover img { opacity: 1; transform: scale(1.02); }
+.cv-video-btn {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 2;
+  width: 76px;
+  height: 76px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--cv-gold);
+  color: var(--cv-ink);
+  font-size: 2.4rem;
+  box-shadow: 0 12px 30px -8px rgba(0, 0, 0, .6);
+  transition: transform .25s ease, background-color .2s ease;
+}
+.cv-video-btn .bi { margin-left: 4px; line-height: 1; }
+.cv-video-play:hover .cv-video-btn { transform: translate(-50%, -50%) scale(1.07); background: var(--cv-gold-light); }
+.cv-video-play:focus-visible { outline: 3px solid var(--cv-gold); outline-offset: -3px; }
+.cv-video-meta {
+  position: absolute;
+  left: 1.25rem;
+  right: 1.25rem;
+  bottom: 1rem;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  color: var(--cv-on-ink);
+}
+.cv-video-kicker { font-size: .75rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--cv-gold); }
+.cv-video-title { font-family: var(--cv-serif); font-weight: 600; font-size: clamp(1.1rem, 2.2vw, 1.5rem); line-height: 1.2; }
+.cv-video-fallback { position: absolute; inset: auto 1rem 1rem auto; z-index: 3; color: var(--cv-gold); }
+@media (max-width: 575.98px) {
+  .cv-video-btn { width: 60px; height: 60px; font-size: 1.9rem; }
+  .cv-video-meta { left: .9rem; bottom: .7rem; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cv-video-play img, .cv-video-btn { transition: none; }
+}
+
 /* ---------- Pied de page ---------- */
 .cv-footer { padding-block: var(--cv-s7) var(--cv-s4); font-size: .9375rem; }
 .cv-footer-logo { width: 150px; height: auto; margin-bottom: var(--cv-s3); }

@@ -9,10 +9,9 @@
   doc.classList.remove("no-js");
 
   var FORMATIONS = {
-    piano: "Piano / clavier",
-    chant: "Chant & chorale",
-    guitare: "Guitare & basse",
-    batterie: "Batterie & percussions"
+    piano: "Piano",
+    chant: "Chant",
+    basse: "Basse"
   };
 
   /* ---------- Utilitaires ---------- */
@@ -82,6 +81,26 @@
       }
     });
   }
+
+  /* ---------- Video YouTube : le lecteur ne se charge qu'au clic ---------- */
+  $all(".cv-video[data-yt-video]").forEach(function (box) {
+    var btn = box.querySelector(".cv-video-play");
+    if (!btn) return;
+    btn.addEventListener("click", function () {
+      var id = box.getAttribute("data-yt-video");
+      var list = box.getAttribute("data-yt-list");
+      var src = "https://www.youtube-nocookie.com/embed/" + encodeURIComponent(id) +
+        "?autoplay=1&rel=0&playsinline=1" + (list ? "&list=" + encodeURIComponent(list) : "");
+      var frame = document.createElement("iframe");
+      frame.src = src;
+      frame.title = "Vidéo YouTube : " + (box.getAttribute("data-yt-title") || "Cyriaque Hounto");
+      frame.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+      frame.referrerPolicy = "strict-origin-when-cross-origin";
+      frame.allowFullscreen = true;
+      box.replaceChild(frame, btn);
+      frame.focus();
+    });
+  });
 
   /* ---------- Annee du pied de page ---------- */
   $all("[data-year]").forEach(function (el) { el.textContent = new Date().getFullYear(); });

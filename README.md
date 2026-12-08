@@ -7,16 +7,16 @@ HTML, Bootstrap 5.3 et JavaScript, sans outil de compilation. Hébergé sur Verc
 
 | Fichier | Contenu |
 |---|---|
-| `index.html` | Accueil : présentation, aperçu des formations, inscription en 3 étapes, services, contact |
-| `formations.html` | Les 4 formations et leur programme par niveau |
+| `index.html` | Accueil : présentation, formations, partenaire GSA, inscription en 3 étapes, services, vidéos YouTube, contact |
+| `formations.html` | Piano, chant, basse : niveaux, suite au Conservatoire GSA, document « Le Chant Conscient » |
 | `inscription.html` | Conditions d'inscription et formulaire (envoi par WhatsApp) |
-| `services.html` | Cours collectifs, cours particuliers, encadrement de chorales, prestations |
+| `services.html` | Formations, parcours certifiant avec le Conservatoire GSA, production musicale |
 | `contact.html` | Coordonnées et formulaire de message (WhatsApp) |
 | `404.html` | Page d'erreur |
 
 ## Mettre à jour les informations (tarifs, horaires, conditions)
 
-Tout se trouve dans **`js/config.js`** : numéro WhatsApp, email, adresse, TikTok, horaires, âge minimum, frais d'inscription, pièces à fournir, et pour chaque formation la durée, le rythme et le tarif.
+Tout se trouve dans **`js/config.js`** : numéro WhatsApp, email, adresse, TikTok, YouTube, horaires, âge minimum, frais d'inscription, pièces à fournir, et pour chaque formation la durée, le rythme et le tarif.
 
 Tant qu'une valeur est vide (`""`), le site affiche un texte neutre (« Sur demande »). Remplissez-la, enregistrez, poussez sur GitHub : Vercel met le site à jour tout seul.
 
@@ -51,3 +51,9 @@ npx serve .
 ## Charte graphique
 
 Couleurs, typographies, espacements et composants sont décrits dans [`DESIGN.md`](DESIGN.md) et définis en variables CSS en tête de `css/style.css`.
+
+## Vidéos YouTube
+
+L'accueil affiche une « vidéo à la une » de la chaîne YouTube de Cyriaque Hounto (`@cyriaquehounto`). Au clic, elle se lit directement sur la page, puis la lecture enchaîne toutes les vidéos de la chaîne (les nouvelles vidéos s'y ajoutent toutes seules). Le lecteur YouTube n'est chargé qu'au clic : la page reste légère sur mobile.
+
+Pour changer la vidéo à la une, dans `index.html`, bloc `<div class="cv-video" …>` : remplacez l'identifiant (`hfQlDaiAPr8`, la partie après `watch?v=` dans l'adresse YouTube) aux 3 endroits où il apparaît, et le titre aux 3 endroits où il apparaît.
